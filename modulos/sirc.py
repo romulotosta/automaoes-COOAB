@@ -5,6 +5,7 @@ from modulos.utils import (
     processar_inativos_sirc,
     processar_pensionistas_sirc,
 )
+from modulos.historico import registrar_atividade
 import pandas as pd
 import streamlit as st
 
@@ -204,6 +205,15 @@ def render_sirc():
           st.session_state.sirc_arquivos_salvos = arquivos_gerados
           st.session_state.sirc_resumo_bases = resumo_bases
           st.session_state.sirc_processado = True
+
+          registrar_atividade(
+              usuario=st.session_state.get(
+                  "usuario_logado", "Não identificado"
+              ),
+              modulo="Integração SIRC",
+              atividade=f"Processamento de {rotulo_processo}",
+          )
+
           st.rerun()
         else:
           st.error(
